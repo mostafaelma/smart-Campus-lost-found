@@ -15,9 +15,15 @@ from werkzeug.security import check_password_hash, generate_password_hash
 from werkzeug.utils import secure_filename
 
 BASE_DIR = Path(__file__).resolve().parent
-DB_DIR = BASE_DIR / "database"
+
+IS_VERCEL = os.environ.get("VERCEL") == "1"
+
+DATA_DIR = Path("/tmp/campusfind") if IS_VERCEL else BASE_DIR
+
+DB_DIR = DATA_DIR / "database"
 DB_PATH = DB_DIR / "campusfind.db"
-UPLOAD_DIR = BASE_DIR / "uploads"
+
+UPLOAD_DIR = DATA_DIR / "uploads"
 ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "gif", "webp"}
 MAX_UPLOAD_BYTES = 5 * 1024 * 1024
 CATEGORIES = ["Electronics", "Documents", "Accessories", "Bags", "Keys", "Wallets", "Clothing", "Other"]
@@ -31,9 +37,8 @@ app.config.update(
     SESSION_COOKIE_SAMESITE="None" if os.environ.get("CAMPUSFIND_PREVIEW") == "1" else "Lax",
     SESSION_COOKIE_SECURE=os.environ.get("CAMPUSFIND_PREVIEW") == "1",
 )
-DB_DIR.mkdir(exist_ok=True)
-UPLOAD_DIR.mkdir(exist_ok=True)
-
+DB_DIR.mkdir(parents=True, exist_ok=True)
+UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 def get_db():
     if "db" not in g:
