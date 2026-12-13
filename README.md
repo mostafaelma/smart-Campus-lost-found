@@ -20,7 +20,6 @@ py app.py
 
 | الدور | البريد | كلمة المرور |
 |---|---|---|
-| Admin | admin@campus.com | Admin123! |
 | Student | student1@campus.com | Student123! |
 | Student | student2@campus.com | Student123! |
 
